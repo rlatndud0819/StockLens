@@ -2,9 +2,9 @@ spring:
   config:
     import: optional:file:.env[.properties]
   datasource:
-    url: jdbc:mysql://localhost:3306/stocklens_db
-    username: root
-    password: 1234
+    url: jdbc:mysql://stocklens-db.cbeumo266y3l.ap-northeast-2.rds.amazonaws.com:3306/stocklens_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
@@ -36,12 +36,12 @@ spring:
 
 jwt:
   secret: ${JWT_SECRET}
-  access-token-expiration: 3600000      # 1시간
-  refresh-token-expiration: 604800000   # 7일
+  access-token-expiration: 3600000
+  refresh-token-expiration: 604800000
 
 app:
   oauth2:
-    authorized-redirect-uris: http://localhost:5173/oauth2/redirect
+    authorized-redirect-uris: ${FRONTEND_REDIRECT_URI:http://localhost:5173/oauth2/redirect}
 
 logging:
   level:

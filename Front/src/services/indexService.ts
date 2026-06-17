@@ -1,6 +1,7 @@
 import type { IndexResponse } from '../types/index'
+import { API_BASE_URL } from '../config/api'
 
-const BASE_URL = 'http://localhost:8080'
+const BASE_URL = API_BASE_URL
 
 export async function fetchAllIndices(): Promise<IndexResponse[]> {
   const res = await fetch(`${BASE_URL}/api/indices`)

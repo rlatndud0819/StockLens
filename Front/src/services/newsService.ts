@@ -12,7 +12,9 @@ export interface NewsResponse {
   aiSummary: string
 }
 
-const BASE_URL = 'http://localhost:8080'
+import { API_BASE_URL } from '../config/api'
+
+const BASE_URL = API_BASE_URL
 
 function authHeaders() {
   const token = localStorage.getItem('accessToken')

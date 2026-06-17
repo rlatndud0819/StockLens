@@ -1,6 +1,7 @@
 import type { UserResponse } from '../types/user'
+import { API_BASE_URL } from '../config/api'
 
-const BASE_URL = 'http://localhost:8080'
+const BASE_URL = API_BASE_URL
 
 export async function fetchMe(): Promise<UserResponse> {
   const token = localStorage.getItem('accessToken')
